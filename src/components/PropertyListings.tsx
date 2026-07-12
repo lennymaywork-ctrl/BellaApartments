@@ -48,13 +48,13 @@ export default function PropertyListings({ filters }: PropertyListingsProps) {
           >
             <div className="aspect-[4/3] bg-gradient-to-br from-teal-200 to-amber-100 flex items-center justify-center relative">
               <span className="text-6xl opacity-40">
-                {prop.id === "prop-sunset-studio" ? "🌅" : "⛵"}
+                {prop.id === "prop-bella-sol" ? "🌅" : "⛵"}
               </span>
               <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-teal-800">
                 {prop.city}
               </span>
               <span className="absolute top-3 right-3 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white">
-                ★ {prop.id === "prop-sunset-studio" ? "4.9" : "4.8"}
+                ★ {prop.id === "prop-bella-sol" ? "4.9" : "4.8"}
               </span>
             </div>
             <div className="p-5">
