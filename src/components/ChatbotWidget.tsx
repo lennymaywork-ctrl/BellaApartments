@@ -47,7 +47,7 @@ export default function ChatbotWidget() {
         {
           role: "assistant",
           content: data.escalated
-            ? `${data.reply}\n\n📞 *A human agent has been notified.*`
+            ? `${data.reply}\n\n📞 *Ein menschlicher Mitarbeiter wurde benachrichtigt.*`
             : data.reply,
         },
       ]);
@@ -67,10 +67,9 @@ export default function ChatbotWidget() {
 
   return (
     <>
-      {/* Chat bubble button */}
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal-700 text-white shadow-lg hover:bg-teal-800 transition-colors"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#0E171B] text-white shadow-lg hover:bg-[#1a2a30] transition-all duration-300"
         aria-label="Chat mit uns"
       >
         {open ? (
@@ -84,24 +83,22 @@ export default function ChatbotWidget() {
         )}
       </button>
 
-      {/* Chat panel */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-2xl border border-stone-200 bg-white shadow-2xl overflow-hidden">
-          {/* Header */}
-          <div className="bg-teal-700 px-4 py-3 text-white">
-            <p className="font-semibold">Bella Apartments Assistent</p>
-            <p className="text-xs text-teal-200">Fragen zu unseren Studios &amp; der Umgebung</p>
+        <div className="fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-2xl border border-[rgba(142,137,126,0.12)] bg-white shadow-2xl overflow-hidden"
+          style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}>
+          <div className="bg-[#0E171B] px-4 py-3 text-white">
+            <p className="font-medium">Bella Apartments Assistent</p>
+            <p className="text-xs text-[#8E897E]">Fragen zu unseren Studios &amp; der Umgebung</p>
           </div>
 
-          {/* Messages */}
-          <div className="h-80 overflow-y-auto px-4 py-3 space-y-3 bg-stone-50">
+          <div className="h-80 overflow-y-auto px-4 py-3 space-y-3 bg-[#FAF9F5]">
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-teal-700 text-white rounded-br-sm"
-                      : "bg-white border border-stone-200 text-stone-700 rounded-bl-sm"
+                      ? "bg-[#0E171B] text-white rounded-br-sm"
+                      : "bg-white border border-[rgba(142,137,126,0.12)] text-[#8E897E] rounded-bl-sm"
                   }`}
                 >
                   {msg.content}
@@ -110,7 +107,7 @@ export default function ChatbotWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-sm bg-white border border-stone-200 px-4 py-2 text-sm text-stone-500">
+                <div className="rounded-2xl rounded-bl-sm bg-white border border-[rgba(142,137,126,0.12)] px-4 py-2 text-sm text-[#8E897E]">
                   schreibt...
                 </div>
               </div>
@@ -118,20 +115,19 @@ export default function ChatbotWidget() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
-          <form onSubmit={handleSubmit} className="border-t border-stone-200 p-3 flex gap-2">
+          <form onSubmit={handleSubmit} className="border-t border-[rgba(142,137,126,0.12)] p-3 flex gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Eine Frage stellen..."
               disabled={loading}
-              className="flex-1 rounded-full border border-stone-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
+              className="flex-1 rounded-full border border-[rgba(142,137,126,0.2)] px-4 py-2 text-sm text-[#0E171B] placeholder:text-[#8E897E]/50 focus:outline-none focus:border-[#C5A880] transition-colors disabled:opacity-50 bg-transparent"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="rounded-full bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50 transition-colors"
+              className="rounded-full bg-[#0E171B] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a2a30] disabled:opacity-50 transition-all duration-300"
             >
               Senden
             </button>

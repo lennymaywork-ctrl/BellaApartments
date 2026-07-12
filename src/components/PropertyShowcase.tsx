@@ -1,116 +1,147 @@
+"use client";
+
+import { useState } from "react";
+import AvailabilityCalendar from "./AvailabilityCalendar";
+import Lightbox from "./Lightbox";
+
+const bellaSolImages = [
+  { src: "/bella-sol-hero.jpeg", alt: "Bella Sol — Außenansicht mit Meerblick" },
+  { src: "/bella-sol-interior.jpeg", alt: "Bella Sol — Innenraum mit Wohnbereich" },
+  { src: "/bella-sol-view.jpeg", alt: "Bella Sol — Aussicht vom Balkon" },
+];
+
+const bellaVistaImages = [
+  { src: "/environment-beach.jpeg", alt: "Bella Vista — Lage und Umgebung" },
+];
+
 export default function PropertyShowcase() {
+  const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null);
+
   return (
-    <section id="properties" className="py-24 sm:py-32 bg-stone-50">
+    <section id="properties" className="py-24 sm:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+          <h2 className="font-serif text-4xl sm:text-5xl font-light tracking-tight text-[#0E171B]">
             Unsere zwei exklusiven Studios
           </h2>
-          <p className="mt-4 text-lg text-stone-600">
+          <p className="mt-4 text-lg text-[#8E897E] font-light">
             Zwei wunderschön eingerichtete Apartments in einer erstklassigen Lage —{" "}
-            <strong className="text-stone-900">Kaštel Štafilić</strong>.
+            <strong className="text-[#0E171B] font-medium">Kaštel Štafilić</strong>.
             Jedes mit eigenem Charakter, beide mit dem gleichen Komfortversprechen.
           </p>
-          <p className="mt-2 text-sm text-stone-400">
+          <p className="mt-2 text-sm text-[#8E897E]/60">
             Obala kralja Tomislava 15, 21217 Kaštel Štafilić, Kroatien
           </p>
         </div>
 
-        {/* ——— SUNSET STUDIO ——— */}
-        <div className="mx-auto max-w-5xl mb-20" id="sunset-studio">
+        {/* BELLA SOL */}
+        <div className="mx-auto max-w-5xl mb-20" id="bella-sol">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-            {/* Image area */}
-            <div className="lg:col-span-3 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100 via-teal-50 to-orange-100 aspect-[4/3] flex items-center justify-center relative shadow-lg">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-              <span className="text-8xl opacity-50">🌅</span>
-              <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1.5 text-sm font-semibold text-teal-800 shadow-sm">
+            <div
+              className="lg:col-span-3 rounded-2xl overflow-hidden aspect-[4/3] relative cursor-pointer group"
+              style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
+              onClick={() => setLightbox({ images: bellaSolImages, index: 0 })}
+            >
+              <img
+                src="/bella-sol-hero.jpeg"
+                alt="Bella Sol Apartment mit Meerblick"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/30 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+                <span className="rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 text-sm font-medium text-[#0E171B] shadow-lg">
+                  🔍 Vollbild öffnen
+                </span>
+              </div>
+              <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#5F7568] shadow-sm">
                 ★ 4.9
               </span>
-              <span className="absolute top-4 right-4 rounded-full bg-teal-700 px-4 py-1.5 text-sm font-semibold text-white shadow-sm">
-                Sunset Studio
+              <span className="absolute top-4 right-4 rounded-full bg-[#0E171B] px-4 py-1.5 text-sm font-medium text-white shadow-sm">
+                Bella Sol
               </span>
-              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-stone-600">
-                🌊 Meerblick · Balkon
+              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#8E897E]">
+                🌊 Meerblick · Balkon · {bellaSolImages.length} Bilder
               </span>
             </div>
 
-            {/* Details */}
             <div className="lg:col-span-2 space-y-5">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-amber-500">
+                <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#C5A880]">
                   Premium-Auswahl
                 </span>
-                <h3 className="text-2xl font-bold text-stone-900 mt-1">
-                  Sunset Studio
+                <h3 className="font-serif text-3xl font-light text-[#0E171B] mt-1">
+                  Bella Sol
                 </h3>
-                <p className="text-stone-500 text-sm mt-1">
-                  Bis zu 2 Gäste · 1 Schlafzimmer · 1 Badezimmer
+                <p className="text-[#8E897E] text-sm mt-1">
+                  Bis zu 4 Gäste · 1 Schlafzimmer · 1 Badezimmer
                 </p>
               </div>
 
-              <p className="text-stone-600 leading-relaxed">
+              <p className="text-[#8E897E] leading-relaxed font-light">
                 Ein charmantes Studio-Apartment mit atemberaubendem Sonnenuntergangsblick
                 auf die Adria. Ruhig gelegen in Kaštel Štafilić, nur 10 Autominuten von
                 Trogir und 20 Minuten vom Flughafen Split entfernt. Mit privatem Balkon,
                 voll ausgestatteter Küchenzeile und modernem Badezimmer.
               </p>
 
-              {/* Room Layout */}
-              <div className="rounded-xl bg-white border border-stone-200 p-4">
-                <h4 className="font-semibold text-stone-900 text-sm mb-2">Raumaufteilung</h4>
-                <ul className="text-xs text-stone-600 space-y-1.5">
-                  <li><strong>Schlafbereich:</strong> Kingsize-Bett mit hochwertiger Bettwäsche</li>
-                  <li><strong>Wohnbereich:</strong> Gemütliche Sitzecke mit Sesseln mit Meerblick</li>
-                  <li><strong>Küchenzeile:</strong> Mikrowelle, Induktionskochfeld, Kühlschrank, Nespresso Vertuo</li>
-                  <li><strong>Balkon:</strong> Private Sitzgelegenheit für 2 mit Adria-Blick</li>
-                  <li><strong>Badezimmer:</strong> Regendusche mit Bio-Pflegeprodukten</li>
+              {/* Secondary image gallery — clickable */}
+              <div className="grid grid-cols-2 gap-3">
+                <div
+                  className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
+                  onClick={() => setLightbox({ images: bellaSolImages, index: 1 })}
+                >
+                  <img
+                    src="/bella-sol-interior.jpeg"
+                    alt="Bella Sol Innenraum"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div
+                  className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
+                  onClick={() => setLightbox({ images: bellaSolImages, index: 2 })}
+                >
+                  <img
+                    src="/bella-sol-view.jpeg"
+                    alt="Bella Sol Ausblick"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-[#FAF9F5] border border-[rgba(142,137,126,0.12)] p-4">
+                <h4 className="font-medium text-[#0E171B] text-sm mb-2">Raumaufteilung</h4>
+                <ul className="text-xs text-[#8E897E] space-y-1.5">
+                  <li><strong className="text-[#0E171B]">Schlafbereich:</strong> Kingsize-Bett mit hochwertiger Bettwäsche</li>
+                  <li><strong className="text-[#0E171B]">Wohnbereich:</strong> Gemütliche Sitzecke mit Sesseln mit Meerblick</li>
+                  <li><strong className="text-[#0E171B]">Küchenzeile:</strong> Mikrowelle, Induktionskochfeld, Kühlschrank, Nespresso Vertuo</li>
+                  <li><strong className="text-[#0E171B]">Balkon:</strong> Private Sitzgelegenheit für 2 mit Adria-Blick</li>
+                  <li><strong className="text-[#0E171B]">Badezimmer:</strong> Regendusche mit Bio-Pflegeprodukten</li>
                 </ul>
               </div>
 
-              {/* Amenities */}
               <div>
-                <h4 className="text-sm font-semibold text-stone-900 mb-2">Ausstattung</h4>
+                <h4 className="text-sm font-medium text-[#0E171B] mb-2">Ausstattung</h4>
                 <div className="flex flex-wrap gap-2">
-                  {[
-                    "WLAN",
-                    "Klimaanlage",
-                    "Meerblick",
-                    "Balkon",
-                    "Küchenzeile",
-                    "Smart-TV",
-                    "Kostenloser Parkplatz",
-                    "Waschmaschine",
-                  ].map((a) => (
-                    <span
-                      key={a}
-                      className="rounded-full bg-teal-100 text-teal-800 px-3 py-1 text-xs font-medium"
-                    >
+                  {["WLAN","Klimaanlage","Meerblick","Balkon","Küchenzeile","Smart-TV","Kostenloser Parkplatz","Waschmaschine"].map((a) => (
+                    <span key={a} className="rounded-full bg-[#F5F2ED] text-[#5F7568] px-3 py-1 text-xs font-medium">
                       {a}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Nearby Landmarks */}
-              <div className="text-xs text-stone-500">
-                <p className="font-medium text-stone-700 mb-1">In der Nähe:</p>
+              <div className="text-xs text-[#8E897E]">
+                <p className="font-medium text-[#0E171B] mb-1">In der Nähe:</p>
                 <p>🏖️ Kiesstrand (2 Min.) · 🌳 1500 Jahre alter Olivenbaum (5 Min.) · 🏛️ Altstadt Trogir (10 Min. mit dem Auto)</p>
               </div>
 
-              {/* Pricing & CTA */}
-              <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+              <div className="flex items-center justify-between pt-4 border-t border-[rgba(142,137,126,0.12)]">
                 <div>
-                  <span className="text-3xl font-bold text-teal-700">
-                    €120
-                  </span>
-                  <span className="text-sm text-stone-400 ml-1">/Nacht</span>
+                  <span className="font-serif text-3xl text-[#0E171B]">€120</span>
+                  <span className="text-sm text-[#8E897E] ml-1">/Nacht</span>
                 </div>
-                <a
-                  href="https://buy.stripe.com/eVq8wP9AO7ma98b2tG5gc06"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
-                >
+                <a href="https://buy.stripe.com/eVq8wP9AO7ma98b2tG5gc06" target="_blank" rel="noopener noreferrer"
+                  className="rounded-full bg-[#0E171B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1a2a30] transition-all duration-300">
                   Jetzt buchen — €120 Anzahlung
                 </a>
               </div>
@@ -118,139 +149,148 @@ export default function PropertyShowcase() {
           </div>
         </div>
 
-        {/* ——— MARINA VIEW ——— */}
-        <div className="mx-auto max-w-5xl mb-20" id="marina-view">
+        {/* BELLA VISTA (formerly Bella Vista) */}
+        <div className="mx-auto max-w-5xl mb-20" id="bella-vista">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-            {/* Details (reversed order on desktop for visual variety) */}
             <div className="lg:col-span-2 space-y-5 lg:order-1 order-2">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-amber-500">
+                <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#C5A880]">
                   Platzwahl
                 </span>
-                <h3 className="text-2xl font-bold text-stone-900 mt-1">
-                  Marina View Apartment
+                <h3 className="font-serif text-3xl font-light text-[#0E171B] mt-1">
+                  Bella Vista
                 </h3>
-                <p className="text-stone-500 text-sm mt-1">
-                  Bis zu 3 Gäste · 1 Schlafzimmer · 1 Badezimmer
+                <p className="text-[#8E897E] text-sm mt-1">
+                  Bis zu 4 Gäste · 1 Schlafzimmer · 1 Badezimmer
                 </p>
               </div>
 
-              <p className="text-stone-600 leading-relaxed">
+              <p className="text-[#8E897E] leading-relaxed font-light">
                 Modernes Ein-Schlafzimmer-Apartment mit Blick auf die Marina der Kaštela-Bucht.
                 Hell und luftig mit bodentiefen Fenstern. In fußläufiger Entfernung zu
-                Restaurants, Cafés und der Uferpromenade. Ideal für Paare oder kleine
-                Familien, die die dalmatinische Küste erkunden.
+                Restaurants, Cafés und der Uferpromenade.
               </p>
 
-              {/* Room Layout */}
-              <div className="rounded-xl bg-white border border-stone-200 p-4">
-                <h4 className="font-semibold text-stone-900 text-sm mb-2">Raumaufteilung</h4>
-                <ul className="text-xs text-stone-600 space-y-1.5">
-                  <li><strong>Wohnzimmer:</strong> Großes Sofa (Schlafcouch), Esstisch für 4, bodentiefe Fenster</li>
-                  <li><strong>Schlafzimmer:</strong> Queensize-Bett mit Arbeitsbereich</li>
-                  <li><strong>Küche:</strong> Vollausstattung mit Backofen, Geschirrspüler, De'Longhi Magnifica Espressomaschine</li>
-                  <li><strong>Badezimmer:</strong> Glaseingelassene Duschkabine mit hochwertigen Armaturen</li>
-                  <li><strong>Außenbereich:</strong> Gemeinsamer Gartenbereich mit Grillmöglichkeit</li>
+              <div className="rounded-xl bg-[#FAF9F5] border border-[rgba(142,137,126,0.12)] p-4">
+                <h4 className="font-medium text-[#0E171B] text-sm mb-2">Raumaufteilung</h4>
+                <ul className="text-xs text-[#8E897E] space-y-1.5">
+                  <li><strong className="text-[#0E171B]">Wohnzimmer:</strong> Großes Sofa (Schlafcouch), Esstisch für 4, bodentiefe Fenster</li>
+                  <li><strong className="text-[#0E171B]">Schlafzimmer:</strong> Queensize-Bett mit Arbeitsbereich</li>
+                  <li><strong className="text-[#0E171B]">Küche:</strong> Vollausstattung mit Backofen, Geschirrspüler, De'Longhi Magnifica</li>
+                  <li><strong className="text-[#0E171B]">Badezimmer:</strong> Glaseingelassene Duschkabine mit hochwertigen Armaturen</li>
+                  <li><strong className="text-[#0E171B]">Außenbereich:</strong> Gemeinsamer Gartenbereich mit Grillmöglichkeit</li>
                 </ul>
               </div>
 
-              {/* Amenities */}
               <div>
-                <h4 className="text-sm font-semibold text-stone-900 mb-2">Ausstattung</h4>
+                <h4 className="text-sm font-medium text-[#0E171B] mb-2">Ausstattung</h4>
                 <div className="flex flex-wrap gap-2">
-                  {[
-                    "WLAN",
-                    "Klimaanlage",
-                    "Marina-Blick",
-                    "Voll ausgestattete Küche",
-                    "Smart-TV",
-                    "Kostenloser Parkplatz",
-                    "Grill",
-                    "Gartenzugang",
-                  ].map((a) => (
-                    <span
-                      key={a}
-                      className="rounded-full bg-teal-100 text-teal-800 px-3 py-1 text-xs font-medium"
-                    >
+                  {["WLAN","Klimaanlage","Marina-Blick","Voll ausgestattete Küche","Smart-TV","Kostenloser Parkplatz","Grill","Gartenzugang"].map((a) => (
+                    <span key={a} className="rounded-full bg-[#F5F2ED] text-[#5F7568] px-3 py-1 text-xs font-medium">
                       {a}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Nearby Landmarks */}
-              <div className="text-xs text-stone-500">
-                <p className="font-medium text-stone-700 mb-1">In der Nähe:</p>
+              <div className="text-xs text-[#8E897E]">
+                <p className="font-medium text-[#0E171B] mb-1">In der Nähe:</p>
                 <p>🚤 Uferpromenade (1 Min.) · ⚓ Marina Kaštela (4 Min.) · 🛒 Tommy Supermarkt (5 Min.)</p>
               </div>
 
-              {/* Pricing & CTA */}
-              <div className="flex items-center justify-between pt-4 border-t border-stone-200">
+              <div className="flex items-center justify-between pt-4 border-t border-[rgba(142,137,126,0.12)]">
                 <div>
-                  <span className="text-3xl font-bold text-teal-700">
-                    €150
-                  </span>
-                  <span className="text-sm text-stone-400 ml-1">/Nacht</span>
+                  <span className="font-serif text-3xl text-[#0E171B]">€150</span>
+                  <span className="text-sm text-[#8E897E] ml-1">/Nacht</span>
                 </div>
-                <a
-                  href="https://buy.stripe.com/4gMcN59AOeOC4RVd8k5gc07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
-                >
+                <a href="https://buy.stripe.com/4gMcN59AOeOC4RVd8k5gc07" target="_blank" rel="noopener noreferrer"
+                  className="rounded-full bg-[#0E171B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1a2a30] transition-all duration-300">
                   Jetzt buchen — €150 Anzahlung
                 </a>
               </div>
             </div>
 
-            {/* Image area */}
-            <div className="lg:col-span-3 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 via-teal-50 to-sky-100 aspect-[4/3] flex items-center justify-center relative shadow-lg lg:order-2 order-1">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-              <span className="text-8xl opacity-50">⛵</span>
-              <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1.5 text-sm font-semibold text-teal-800 shadow-sm">
+            <div
+              className="lg:col-span-3 rounded-2xl overflow-hidden aspect-[4/3] relative lg:order-2 order-1 cursor-pointer group"
+              style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
+              onClick={() => setLightbox({ images: bellaVistaImages, index: 0 })}
+            >
+              <img
+                src="/environment-beach.jpeg"
+                alt="Kaštel Štafilić Küstenlandschaft"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/30 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+                <span className="rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 text-sm font-medium text-[#0E171B] shadow-lg">
+                  🔍 Vollbild öffnen
+                </span>
+              </div>
+              <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#5F7568] shadow-sm">
                 ★ 4.8
               </span>
-              <span className="absolute top-4 right-4 rounded-full bg-teal-700 px-4 py-1.5 text-sm font-semibold text-white shadow-sm">
-                Marina View
+              <span className="absolute top-4 right-4 rounded-full bg-[#0E171B] px-4 py-1.5 text-sm font-medium text-white shadow-sm">
+                Bella Vista
               </span>
-              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-stone-600">
-                🚤 Marina-Blick · Garten
+              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#8E897E]">
+                🌊 Marina-Blick · Garten
               </span>
             </div>
           </div>
         </div>
 
-        {/* Location context card */}
-        <div className="mx-auto max-w-3xl mb-20 rounded-2xl bg-white border border-stone-200 p-8 shadow-sm">
+        {/* Environment / Location section with panoramic image */}
+        <div className="mx-auto max-w-5xl mb-6">
+          <div className="rounded-2xl overflow-hidden aspect-[21/9] relative mb-8"
+            style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}>
+            <img
+              src="/environment-pano.jpeg"
+              alt="Kaštel Štafilić Küstenlandschaft"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/20 to-transparent" />
+          </div>
+        </div>
+
+        {/* Location card */}
+        <div className="mx-auto max-w-3xl mb-20 rounded-2xl bg-[#FAF9F5] border border-[rgba(142,137,126,0.12)] p-8"
+          style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}>
           <div className="text-center">
-            <h3 className="text-lg font-semibold text-stone-900">
+            <h3 className="font-serif text-xl font-light text-[#0E171B]">
               Beide Unterkünfte an einer erstklassigen Adresse
             </h3>
-            <p className="mt-3 text-stone-600">
-              <strong>Obala kralja Tomislava 15</strong>, 21217 Kaštel Štafilić
+            <p className="mt-3 text-[#8E897E] font-light">
+              <strong className="text-[#0E171B] font-medium">Obala kralja Tomislava 15</strong>, 21217 Kaštel Štafilić
               — eine ruhige Küstenstadt zwischen{" "}
-              <strong>Trogir</strong> (UNESCO, 10 Min.) und{" "}
-              <strong>Split</strong> (20 Min.). Der Flughafen Split ist nur 15 Minuten
-              entfernt. Genießen Sie das Beste Dalmatiens: kristallklares Wasser,
-              historische Altstädte und authentische mediterrane Küche.
+              <strong className="text-[#0E171B] font-medium">Trogir</strong> (UNESCO, 10 Min.) und{" "}
+              <strong className="text-[#0E171B] font-medium">Split</strong> (20 Min.). Der Flughafen Split ist nur 15 Minuten
+              entfernt.
             </p>
             <div className="mt-6 grid grid-cols-3 gap-4 text-sm">
-              <div className="rounded-lg bg-stone-50 p-3">
-                <p className="font-semibold text-stone-900">📍 Trogir</p>
-                <p className="text-stone-500">10 Min. mit dem Auto</p>
-              </div>
-              <div className="rounded-lg bg-stone-50 p-3">
-                <p className="font-semibold text-stone-900">📍 Split</p>
-                <p className="text-stone-500">20 Min. mit dem Auto</p>
-              </div>
-              <div className="rounded-lg bg-stone-50 p-3">
-                <p className="font-semibold text-stone-900">✈️ Flughafen</p>
-                <p className="text-stone-500">15 Min. mit dem Auto</p>
-              </div>
+              {[{city:"Trogir",time:"10 Min."},{city:"Split",time:"20 Min."},{city:"Flughafen",time:"15 Min."}].map((item) => (
+                <div key={item.city} className="rounded-lg bg-white p-3 border border-[rgba(142,137,126,0.12)]">
+                  <p className="font-medium text-[#0E171B]">📍 {item.city}</p>
+                  <p className="text-[#8E897E]">{item.time} mit dem Auto</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* Availability Calendar */}
+        <div className="mx-auto max-w-md mb-20">
+          <AvailabilityCalendar />
+        </div>
       </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <Lightbox
+          images={lightbox.images}
+          initialIndex={lightbox.index}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 }

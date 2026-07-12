@@ -27,8 +27,8 @@ export interface AvailabilityBlock {
 
 export const properties: PropertyData[] = [
   {
-    id: "prop-sunset-studio",
-    name: "Sunset Studio",
+    id: "prop-bella-sol",
+    name: "Bella Sol",
     description:
       "Ein charmantes Studio-Apartment mit atemberaubendem Sonnenuntergangsblick auf die Adria. Ruhig gelegen in Kaštel Štafilić, nur 10 Autominuten von Trogir und 20 Minuten vom Flughafen Split entfernt. Mit privatem Balkon, voll ausgestatteter Küchenzeile und modernem Badezimmer.",
     locationRegion: "adria-croatia",
@@ -52,8 +52,8 @@ export const properties: PropertyData[] = [
     images: [],
   },
   {
-    id: "prop-marina-view",
-    name: "Marina View Apartment",
+    id: "prop-bella-vista",
+    name: "Bella Vista",
     description:
       "Modernes Ein-Schlafzimmer-Apartment mit Blick auf die Marina der Kaštela-Bucht. Hell und luftig mit bodentiefen Fenstern. In fußläufiger Entfernung zu Restaurants, Cafés und der Uferpromenade. Ideal für Paare oder kleine Familien, die die dalmatinische Küste erkunden.",
     locationRegion: "adria-croatia",
@@ -82,28 +82,28 @@ export const properties: PropertyData[] = [
 export const availabilityBlocks: AvailabilityBlock[] = [
   {
     id: "avail-sunset-jul",
-    propertyId: "prop-sunset-studio",
+    propertyId: "prop-bella-sol",
     startDate: "2026-07-01",
     endDate: "2026-07-31",
     status: "available",
   },
   {
     id: "avail-sunset-aug",
-    propertyId: "prop-sunset-studio",
+    propertyId: "prop-bella-sol",
     startDate: "2026-08-01",
     endDate: "2026-08-31",
     status: "available",
   },
   {
     id: "avail-marina-jul",
-    propertyId: "prop-marina-view",
+    propertyId: "prop-bella-vista",
     startDate: "2026-07-01",
     endDate: "2026-07-31",
     status: "available",
   },
   {
     id: "avail-marina-aug",
-    propertyId: "prop-marina-view",
+    propertyId: "prop-bella-vista",
     startDate: "2026-08-01",
     endDate: "2026-08-31",
     status: "available",

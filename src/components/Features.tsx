@@ -30,52 +30,41 @@ const features = [
       </svg>
     ),
   },
-  {
-    title: "Vermieter-Tools",
-    description:
-      "Datengestützte Dashboards, automatisierte Verfügbarkeitssynchronisierung und Analysen zur Umsatzmaximierung für Eigentümer.",
-    icon: (
-      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-      </svg>
-    ),
-  },
 ];
 
 export default function Features() {
   return (
-    <section id="properties" className="py-24 sm:py-32 bg-white">
+    <section id="features" className="py-24 sm:py-32 bg-[#FAF9F5]">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
+          <h2 className="font-serif text-4xl sm:text-5xl font-light tracking-tight text-[#0E171B]">
             Warum Bella Apartments?
           </h2>
-          <p className="mt-4 text-lg text-stone-600">
+          <p className="mt-4 text-lg text-[#8E897E] font-light">
             Von erstklassigen dalmatinischen Lagen bis hin zu professioneller
             Zuverlässigkeit – alles für einen perfekten Aufenthalt.
           </p>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
+        <div className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="rounded-2xl border border-stone-200 bg-stone-50 p-8 transition-shadow hover:shadow-lg"
+              className="rounded-2xl border border-[rgba(142,137,126,0.12)] bg-white p-8 transition-all duration-500 hover:translate-y-[-2px]"
+              style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
             >
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F2ED] text-[#5F7568]">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-semibold text-stone-900">
+              <h3 className="text-xl font-medium text-[#0E171B]">
                 {feature.title}
               </h3>
-              <p className="mt-3 text-stone-600 leading-relaxed">
+              <p className="mt-3 text-[#8E897E] leading-relaxed font-light">
                 {feature.description}
               </p>
             </div>
           ))}
         </div>
-
-        {/* Property showcase is below in PropertyShowcase component */}
       </div>
     </section>
   );

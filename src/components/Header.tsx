@@ -10,17 +10,17 @@ const navLinks = [
 
 export default function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F5]/80 backdrop-blur-md border-b border-[rgba(142,137,126,0.12)]">
       <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tight text-teal-700">
-          Bella<span className="text-amber-500">Apartments</span>
+        <Link href="/" className="font-serif text-2xl font-light tracking-tight text-[#0E171B]">
+          Bella<span className="text-[#C5A880]">Apartments</span>
         </Link>
-        <nav className="hidden sm:flex items-center gap-8 text-sm font-medium text-stone-600">
+        <nav className="hidden sm:flex items-center gap-8 text-sm font-medium text-[#8E897E]">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="hover:text-teal-700 transition-colors"
+              className="hover:text-[#0E171B] transition-colors duration-300"
             >
               {link.label}
             </Link>
@@ -28,9 +28,9 @@ export default function Header() {
         </nav>
         <a
           href="#contact"
-          className="rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
+          className="rounded-full bg-[#0E171B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1a2a30] transition-all duration-300"
         >
-          Jetzt buchen
+          Kontakt
         </a>
       </div>
     </header>
