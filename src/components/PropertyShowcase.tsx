@@ -4,14 +4,75 @@ import { useState } from "react";
 import AvailabilityCalendar from "./AvailabilityCalendar";
 import Lightbox from "./Lightbox";
 
-const bellaSolImages = [
-  { src: "/bella-sol-hero.jpeg", alt: "Bella Sol — Außenansicht mit Meerblick" },
-  { src: "/bella-sol-interior.jpeg", alt: "Bella Sol — Innenraum mit Wohnbereich" },
-  { src: "/bella-sol-view.jpeg", alt: "Bella Sol — Aussicht vom Balkon" },
+// ─── Bella Sol ──────────────────────────────────────────────
+const bellaSolPreview = [
+  { src: "/Balkon-macht.JPG", alt: "Bella Sol — Balkon" },
+  { src: "/Bett-Bella-Sol.JPG", alt: "Bella Sol — Bett" },
+  { src: "/Kueche.JPG", alt: "Bella Sol — Küche" },
 ];
 
-const bellaVistaImages = [
-  { src: "/environment-beach.jpeg", alt: "Bella Vista — Lage und Umgebung" },
+const bellaSolGallery = [
+  { src: "/Bett-Bella-Sol.JPG", alt: "Bella Sol — Bett" },
+  { src: "/Kueche.JPG", alt: "Bella Sol — Küche" },
+  { src: "/Bad.JPG", alt: "Bella Sol — Bad" },
+  { src: "/Fernseher.JPG", alt: "Bella Sol — Fernseher" },
+  { src: "/Esstisch.JPG", alt: "Bella Sol — Esstisch" },
+  { src: "/Schlafzimmer-Bella-Sol.JPG", alt: "Bella Sol — Schlafzimmer" },
+  { src: "/Terrasse-Bella-Sol.JPG", alt: "Bella Sol — Terrasse" },
+  { src: "/Wintergarten-dunkel.JPG", alt: "Bella Sol — Wintergarten dunkel" },
+  { src: "/Wintergarten-schoen.JPG", alt: "Bella Sol — Wintergarten schön" },
+  { src: "/Balkon-1.JPG", alt: "Bella Sol — Balkon 1" },
+  { src: "/Balkon-2.JPG", alt: "Bella Sol — Balkon 2" },
+  { src: "/Balkon-einzeln.JPG", alt: "Bella Sol — Balkon einzeln" },
+  { src: "/Balkon-macht.JPG", alt: "Bella Sol — Balkon macht" },
+  { src: "/Raumtrennung.JPG", alt: "Bella Sol — Raumtrennung" },
+  { src: "/STRAND-3.JPG", alt: "Strand 3" },
+  { src: "/Strand-1.JPG", alt: "Strand 1" },
+  { src: "/Strand-2.JPG", alt: "Strand 2" },
+  { src: "/Strand-4.JPG", alt: "Strand 4" },
+  { src: "/Strand-5.JPG", alt: "Strand 5" },
+  { src: "/Strand-Aussicht.JPG", alt: "Strand Aussicht" },
+  { src: "/Strand.JPG", alt: "Strand" },
+  { src: "/Kastel-Stafilic.JPG", alt: "Kaštel Štafilić" },
+  { src: "/Trogir.JPG", alt: "Trogir" },
+  { src: "/Standort.JPG", alt: "Standort" },
+  { src: "/Satellit.JPG", alt: "Satellit" },
+];
+
+// ─── Bella Vista ────────────────────────────────────────────
+const bellaVistaPreview = [
+  { src: "/Balkon.Bella-Sol.avif", alt: "Bella Vista — Balkon" },
+  { src: "/wohnraum.Bella-Sol.avif", alt: "Bella Vista — Wohnraum" },
+  { src: "/essecke.Bella-Sol.avif", alt: "Bella Vista — Essecke" },
+];
+
+const bellaVistaGallery = [
+  { src: "/wohnraum.Bella-Sol.avif", alt: "Bella Vista — Wohnraum" },
+  { src: "/essecke.Bella-Sol.avif", alt: "Bella Vista — Essecke" },
+  // Badezimmer.Bella-Sol.avif — fehlt noch
+  { src: "/präsentation.Bella-Sol.avif", alt: "Bella Vista — Präsentation" },
+  { src: "/wohnraum1.Bella-Sol.avif", alt: "Bella Vista — Wohnraum 1" },
+  { src: "/Balkon.Bella-Sol.avif", alt: "Bella Vista — Balkon" },
+  { src: "/Galerie.Bella-Sol.avif", alt: "Bella Vista — Galerie" },
+  { src: "/Blick auf galerie.Bella-Sol.avif", alt: "Bella Vista — Blick auf Galerie" },
+  // Lageplan.Bella-Sol.avif — fehlt noch
+  { src: "/STRAND-3.JPG", alt: "Strand 3" },
+  { src: "/Strand-1.JPG", alt: "Strand 1" },
+  { src: "/Strand-2.JPG", alt: "Strand 2" },
+  { src: "/Strand-4.JPG", alt: "Strand 4" },
+  { src: "/Strand-5.JPG", alt: "Strand 5" },
+  { src: "/Strand-Aussicht.JPG", alt: "Strand Aussicht" },
+  { src: "/Strand.JPG", alt: "Strand" },
+  { src: "/Kastel-Stafilic.JPG", alt: "Kaštel Štafilić" },
+  { src: "/Trogir.JPG", alt: "Trogir" },
+  { src: "/Standort.JPG", alt: "Standort" },
+  { src: "/Satellit.JPG", alt: "Satellit" },
+];
+
+// ─── Strände von Kaštel Štafilić ────────────────────────────
+const straendeImages = [
+  { src: "/Strand-2.JPG", alt: "Strand 2" },
+  { src: "/Strand-4.JPG", alt: "Strand 4" },
 ];
 
 export default function PropertyShowcase() {
@@ -30,21 +91,22 @@ export default function PropertyShowcase() {
             Jedes mit eigenem Charakter, beide mit dem gleichen Komfortversprechen.
           </p>
           <p className="mt-2 text-sm text-[#8E897E]/60">
-            Obala kralja Tomislava 15, 21217 Kaštel Štafilić, Kroatien
+            Njiva Sv. Petra 39, 21217, Kaštel Štafilić, Kroatien
           </p>
         </div>
 
-        {/* BELLA SOL */}
+        {/* ═══ BELLA SOL ═══ */}
         <div className="mx-auto max-w-5xl mb-20" id="bella-sol">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+            {/* Main image */}
             <div
               className="lg:col-span-3 rounded-2xl overflow-hidden aspect-[4/3] relative cursor-pointer group"
               style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
-              onClick={() => setLightbox({ images: bellaSolImages, index: 0 })}
+              onClick={() => setLightbox({ images: bellaSolGallery, index: 0 })}
             >
               <img
-                src="/bella-sol-hero.jpeg"
-                alt="Bella Sol Apartment mit Meerblick"
+                src={bellaSolGallery[0].src}
+                alt={bellaSolGallery[0].alt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/30 to-transparent" />
@@ -60,10 +122,11 @@ export default function PropertyShowcase() {
                 Bella Sol
               </span>
               <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#8E897E]">
-                🌊 Meerblick · Balkon · {bellaSolImages.length} Bilder
+                🌊 Meerblick · Balkon · {bellaSolGallery.length} Bilder
               </span>
             </div>
 
+            {/* Info column */}
             <div className="lg:col-span-2 space-y-5">
               <div>
                 <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#C5A880]">
@@ -84,28 +147,21 @@ export default function PropertyShowcase() {
                 voll ausgestatteter Küchenzeile und modernem Badezimmer.
               </p>
 
-              {/* Secondary image gallery — clickable */}
-              <div className="grid grid-cols-2 gap-3">
-                <div
-                  className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
-                  onClick={() => setLightbox({ images: bellaSolImages, index: 1 })}
-                >
-                  <img
-                    src="/bella-sol-interior.jpeg"
-                    alt="Bella Sol Innenraum"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div
-                  className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
-                  onClick={() => setLightbox({ images: bellaSolImages, index: 2 })}
-                >
-                  <img
-                    src="/bella-sol-view.jpeg"
-                    alt="Bella Sol Ausblick"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
+              {/* Preview thumbnails */}
+              <div className="grid grid-cols-3 gap-3">
+                {bellaSolPreview.map((img, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
+                    onClick={() => setLightbox({ images: bellaSolGallery, index: bellaSolGallery.findIndex(g => g.src === img.src) })}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </div>
+                ))}
               </div>
 
               <div className="rounded-xl bg-[#FAF9F5] border border-[rgba(142,137,126,0.12)] p-4">
@@ -149,9 +205,10 @@ export default function PropertyShowcase() {
           </div>
         </div>
 
-        {/* BELLA VISTA (formerly Bella Vista) */}
+        {/* ═══ BELLA VISTA ═══ */}
         <div className="mx-auto max-w-5xl mb-20" id="bella-vista">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+            {/* Info column (left on desktop) */}
             <div className="lg:col-span-2 space-y-5 lg:order-1 order-2">
               <div>
                 <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#C5A880]">
@@ -170,6 +227,23 @@ export default function PropertyShowcase() {
                 Hell und luftig mit bodentiefen Fenstern. In fußläufiger Entfernung zu
                 Restaurants, Cafés und der Uferpromenade.
               </p>
+
+              {/* Preview thumbnails */}
+              <div className="grid grid-cols-3 gap-3">
+                {bellaVistaPreview.map((img, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl overflow-hidden aspect-square cursor-pointer group"
+                    onClick={() => setLightbox({ images: bellaVistaGallery, index: i })}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </div>
+                ))}
+              </div>
 
               <div className="rounded-xl bg-[#FAF9F5] border border-[rgba(142,137,126,0.12)] p-4">
                 <h4 className="font-medium text-[#0E171B] text-sm mb-2">Raumaufteilung</h4>
@@ -210,14 +284,15 @@ export default function PropertyShowcase() {
               </div>
             </div>
 
+            {/* Main image (right on desktop) */}
             <div
               className="lg:col-span-3 rounded-2xl overflow-hidden aspect-[4/3] relative lg:order-2 order-1 cursor-pointer group"
               style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
-              onClick={() => setLightbox({ images: bellaVistaImages, index: 0 })}
+              onClick={() => setLightbox({ images: bellaVistaGallery, index: 0 })}
             >
               <img
-                src="/environment-beach.jpeg"
-                alt="Kaštel Štafilić Küstenlandschaft"
+                src={bellaVistaGallery[0].src}
+                alt={bellaVistaGallery[0].alt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/30 to-transparent" />
@@ -233,22 +308,38 @@ export default function PropertyShowcase() {
                 Bella Vista
               </span>
               <span className="absolute bottom-4 left-4 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#8E897E]">
-                🌊 Marina-Blick · Garten
+                🌊 Marina-Blick · Garten · {bellaVistaGallery.length} Bilder
               </span>
             </div>
           </div>
         </div>
 
-        {/* Environment / Location section with panoramic image */}
-        <div className="mx-auto max-w-5xl mb-6">
-          <div className="rounded-2xl overflow-hidden aspect-[21/9] relative mb-8"
-            style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}>
-            <img
-              src="/environment-pano.jpeg"
-              alt="Kaštel Štafilić Küstenlandschaft"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E171B]/20 to-transparent" />
+        {/* ═══ STRÄNDE VON KAŠTEL ŠTAFILIĆ ═══ */}
+        <div className="mx-auto max-w-5xl mb-20">
+          <div className="text-center mb-8">
+            <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#C5A880]">
+              Umgebung
+            </span>
+            <h3 className="font-serif text-2xl font-light text-[#0E171B] mt-1">
+              Strände von Kaštel Štafilić
+            </h3>
+          </div>
+          <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
+            {straendeImages.map((img, i) => (
+              <div
+                key={i}
+                className="rounded-xl overflow-hidden aspect-[4/3] cursor-pointer group"
+                style={{ boxShadow: "0 4px 30px rgba(0,0,0,0.01), 0 1px 3px rgba(142,137,126,0.06)" }}
+                onClick={() => setLightbox({ images: straendeImages, index: i })}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+              </div>
+            ))}
           </div>
         </div>
 
@@ -260,7 +351,7 @@ export default function PropertyShowcase() {
               Beide Unterkünfte an einer erstklassigen Adresse
             </h3>
             <p className="mt-3 text-[#8E897E] font-light">
-              <strong className="text-[#0E171B] font-medium">Obala kralja Tomislava 15</strong>, 21217 Kaštel Štafilić
+              <strong className="text-[#0E171B] font-medium">Njiva Sv. Petra 39</strong>, 21217, Kaštel Štafilić, Kroatien
               — eine ruhige Küstenstadt zwischen{" "}
               <strong className="text-[#0E171B] font-medium">Trogir</strong> (UNESCO, 10 Min.) und{" "}
               <strong className="text-[#0E171B] font-medium">Split</strong> (20 Min.). Der Flughafen Split ist nur 15 Minuten

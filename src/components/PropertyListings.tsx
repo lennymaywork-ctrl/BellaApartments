@@ -25,7 +25,7 @@ export default function PropertyListings({ filters }: PropertyListingsProps) {
         {filtered.length > 0 ? "Available Properties" : "No Properties Match"}
       </h3>
       <p className="text-center text-stone-500 mb-8">
-        Obala kralja Tomislava 15, 21217 Kaštel Štafilić, Croatia
+        Njiva Sv. Petra 39, 21217 Kaštel Štafilić, Croatia
       </p>
 
       {filtered.length === 0 && (
