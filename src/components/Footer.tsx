@@ -47,10 +47,6 @@ export default function Footer() {
         </div>
         <div className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-[#8E897E]/40 font-light">
           © {new Date().getFullYear()} Bella Apartments GbR. Alle Rechte vorbehalten.
-          <span className="mx-3">·</span>
-          <a href="/impressum" className="hover:text-white/60 transition-colors duration-300">
-            Impressum
-          </a>
         </div>
       </div>
     </footer>
