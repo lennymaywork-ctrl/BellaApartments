@@ -49,13 +49,13 @@ const bellaVistaPreview = [
 const bellaVistaGallery = [
   { src: "/wohnraum.Bella-Sol.avif", alt: "Bella Vista — Wohnraum" },
   { src: "/essecke.Bella-Sol.avif", alt: "Bella Vista — Essecke" },
-  // Badezimmer.Bella-Sol.avif — fehlt noch
+  { src: "/Badezimmer.Bella-Sol.avif", alt: "Bella Vista — Badezimmer" },
   { src: "/präsentation.Bella-Sol.avif", alt: "Bella Vista — Präsentation" },
   { src: "/wohnraum1.Bella-Sol.avif", alt: "Bella Vista — Wohnraum 1" },
   { src: "/Balkon.Bella-Sol.avif", alt: "Bella Vista — Balkon" },
   { src: "/Galerie.Bella-Sol.avif", alt: "Bella Vista — Galerie" },
   { src: "/Blick auf galerie.Bella-Sol.avif", alt: "Bella Vista — Blick auf Galerie" },
-  // Lageplan.Bella-Sol.avif — fehlt noch
+  { src: "/Lageplan.Bella-Sol.avif", alt: "Bella Vista — Lageplan" },
   { src: "/STRAND-3.JPG", alt: "Strand 3" },
   { src: "/Strand-1.JPG", alt: "Strand 1" },
   { src: "/Strand-2.JPG", alt: "Strand 2" },
